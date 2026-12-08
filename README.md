@@ -10,6 +10,10 @@ moderate listings, users and Stripe revenue.
 ## Live URL
 - Client: https://mentorlagbe-client-woad.vercel.app
 - Server: https://mentorlagbe-server-832q.onrender.com
+## Github Repo
+Client: https://github.com/shamimreja-dev/mentorlagbe-client
+Server: https://github.com/shamimreja-dev/mentorlagbe-server
+
 
 ## Admin Credentials
 - Email: admin@mentorlagbe.com
