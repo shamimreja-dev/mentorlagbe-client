@@ -8,8 +8,8 @@ MentorLagbe lets Tutors post tuition batches, Students apply and track status, a
 moderate listings, users and Stripe revenue.
 
 ## Live URL
-- Client: https://<client>.vercel.app
-- Server: https://<server>.vercel.app
+- Client: https://mentorlagbe-client-woad.vercel.app
+- Server: https://mentorlagbe-server-832q.onrender.com
 
 ## Admin Credentials
 - Email: admin@mentorlagbe.com
