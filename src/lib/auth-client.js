@@ -4,6 +4,6 @@ import { jwtClient } from "better-auth/client/plugins";
 
 export const authClient = createAuthClient({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
-  basePath: "/api/better-auth",
+  basePath: "/api/auth",
   plugins: [jwtClient()],
 });
