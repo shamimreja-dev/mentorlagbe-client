@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { FaGraduationCap } from "react-icons/fa6";
-import { FiHome, FiLogOut, FiMenu, FiUser, FiX } from "react-icons/fi";
+import { FiLogOut, FiMenu, FiUser, FiX } from "react-icons/fi";
 import Logo from "../Logo";
 import Avatar from "../Avatar";
 import RoleBadge from "../RoleBadge";
@@ -116,7 +116,6 @@ export default function DashboardShell({ children }) {
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <Link href="/" className="btn btn-ghost btn-sm hidden rounded-full sm:inline-flex"><FiHome /> Home</Link>
             <div className="dropdown dropdown-end">
               <button tabIndex={0} className="rounded-full" aria-label="Account menu"><Avatar user={user} /></button>
               <ul tabIndex={0} className="menu dropdown-content z-10 mt-3 w-56 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg">

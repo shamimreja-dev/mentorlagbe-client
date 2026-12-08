@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import AuthShell from "@/components/AuthShell";
+import GoogleButton from "@/components/GoogleButton";
 import { authClient } from "@/lib/auth-client";
 import { clearToken } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
@@ -25,11 +26,17 @@ export default function SignInPage() {
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
 
+  // Active demo role
+  const [activeDemo, setActiveDemo] = useState("");
+
   useEffect(() => {
     if (user) router.replace("/dashboard");
   }, [user, router]);
 
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const set = (k) => (e) => {
+    setForm({ ...form, [k]: e.target.value });
+    setActiveDemo("");
+  };
 
   const validate = () => {
     const e = {};
@@ -55,6 +62,8 @@ export default function SignInPage() {
 
   return (
     <AuthShell title="Welcome back" subtitle="Sign in to continue to your dashboard.">
+      <GoogleButton />
+
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <fieldset className="fieldset">
           <legend className="fieldset-legend">Email</legend>
@@ -86,8 +95,15 @@ export default function SignInPage() {
             <button
               key={d.label}
               type="button"
-              onClick={() => setForm({ email: d.email, password: d.password })}
-              className="btn btn-outline btn-xs rounded-full"
+              onClick={() => {
+                setForm({ email: d.email, password: d.password });
+                setActiveDemo(d.label);
+              }}
+              className={`btn btn-xs rounded-full transition-all duration-200 ${
+                activeDemo === d.label
+                  ? "bg-[#4F32D8] text-white border-[#4F32D8] hover:bg-[#4328C0]"
+                  : "btn-outline"
+              }`}
             >
               {d.label}
             </button>

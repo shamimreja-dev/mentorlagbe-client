@@ -18,13 +18,15 @@ const socials = [
   { Icon: FaYoutube, label: "YouTube", href: "https://youtube.com" },
 ];
 
+const linkCls = "text-white/70 transition hover:text-accent";
+
 export default function Footer() {
   return (
-    <footer className="border-t border-base-300 bg-base-200">
+    <footer className="bg-[#111a33] text-white">
       <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Logo />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed opacity-70">
+          <Logo light />
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
             Smart tuition & mentorship platform. Find verified tutors by subject, class level, mode and budget, all in one place.
           </p>
           <div className="mt-5 flex gap-2">
@@ -35,7 +37,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={label}
-                className="btn btn-circle btn-sm border-base-300 bg-base-100 hover:bg-primary hover:text-primary-content"
+                className="btn btn-circle btn-sm border-white/20 bg-white/10 text-white hover:border-accent hover:bg-accent hover:text-neutral"
               >
                 <Icon />
               </a>
@@ -44,41 +46,37 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-4 font-bold">Quick Links</h3>
+          <h3 className="mb-4 font-bold text-white">Quick Links</h3>
           <ul className="space-y-2 text-sm">
             {quick.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="opacity-70 transition hover:text-primary hover:opacity-100">
-                  {l.label}
-                </Link>
+                <Link href={l.href} className={linkCls}>{l.label}</Link>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h3 className="mb-4 font-bold">Popular Subjects</h3>
+          <h3 className="mb-4 font-bold text-white">Popular Subjects</h3>
           <ul className="space-y-2 text-sm">
             {["Math", "Physics", "Programming", "IELTS"].map((s) => (
               <li key={s}>
-                <Link href={`/tuitions?subject=${s}`} className="opacity-70 transition hover:text-primary hover:opacity-100">
-                  {s}
-                </Link>
+                <Link href={`/tuitions?subject=${s}`} className={linkCls}>{s}</Link>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h3 className="mb-4 font-bold">Contact Us</h3>
-          <ul className="space-y-3 text-sm opacity-80">
-            <li className="flex items-start gap-3"><FiMail className="mt-0.5 shrink-0 text-primary" /> support@mentorlagbe.com</li>
-            <li className="flex items-start gap-3"><FiPhone className="mt-0.5 shrink-0 text-primary" /> +880 1700-000000</li>
-            <li className="flex items-start gap-3"><FiMapPin className="mt-0.5 shrink-0 text-primary" /> Dhanmondi, Dhaka, Bangladesh</li>
+          <h3 className="mb-4 font-bold text-white">Contact Us</h3>
+          <ul className="space-y-3 text-sm text-white/80">
+            <li className="flex items-start gap-3"><FiMail className="mt-0.5 shrink-0 text-accent" /> mdshamimreza230@gmail.com</li>
+            <li className="flex items-start gap-3"><FiPhone className="mt-0.5 shrink-0 text-accent" />+8809638244779</li>
+            <li className="flex items-start gap-3"><FiMapPin className="mt-0.5 shrink-0 text-accent" /> Thakurgaon, Rangpur, Bangladesh</li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-base-300 py-5 text-center text-sm opacity-70">
+      <div className="border-t border-white/10 py-5 text-center text-sm text-white/60">
         © {new Date().getFullYear()} MentorLagbe. All rights reserved.
       </div>
     </footer>

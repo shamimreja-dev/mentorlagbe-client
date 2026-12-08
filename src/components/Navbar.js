@@ -91,44 +91,39 @@ export default function Navbar() {
           {loading ? (
             <div className="skeleton h-10 w-28 rounded-full" />
           ) : user ? (
-            <>
-              <Link href={dashboardPath(user.role)} className="btn btn-primary btn-sm hidden rounded-full xl:inline-flex">
-                Dashboard
-              </Link>
-              <div className="dropdown dropdown-end">
-                <button
-                  tabIndex={0}
-                  className="flex items-center gap-3 rounded-full py-1 pl-1 pr-2 transition hover:bg-base-200 lg:pr-4"
-                  aria-label="Account menu"
-                >
-                  <Avatar user={user} />
-                  <div className="hidden text-left leading-tight lg:block">
-                    <p className="max-w-32 truncate text-sm font-semibold">{user.name}</p>
+            <div className="dropdown dropdown-end">
+              <button
+                tabIndex={0}
+                className="flex items-center gap-3 rounded-full py-1 pl-1 pr-2 transition hover:bg-base-200 lg:pr-4"
+                aria-label="Account menu"
+              >
+                <Avatar user={user} />
+                <div className="hidden text-left leading-tight lg:block">
+                  <p className="max-w-32 truncate text-sm font-semibold">{user.name}</p>
+                  <RoleBadge role={user.role} />
+                </div>
+              </button>
+              <ul
+                tabIndex={0}
+                onClick={closeMenu}
+                className="menu dropdown-content z-10 mt-3 w-64 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg"
+              >
+                <li className="pointer-events-none px-3 py-2">
+                  <div className="flex flex-col items-start gap-1 p-0">
+                    <span className="max-w-full truncate font-semibold">{user.name}</span>
+                    <span className="max-w-full truncate text-xs opacity-60">{user.email}</span>
                     <RoleBadge role={user.role} />
                   </div>
-                </button>
-                <ul
-                  tabIndex={0}
-                  onClick={closeMenu}
-                  className="menu dropdown-content z-10 mt-3 w-64 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg"
-                >
-                  <li className="pointer-events-none px-3 py-2">
-                    <div className="flex flex-col items-start gap-1 p-0">
-                      <span className="max-w-full truncate font-semibold">{user.name}</span>
-                      <span className="max-w-full truncate text-xs opacity-60">{user.email}</span>
-                      <RoleBadge role={user.role} />
-                    </div>
-                  </li>
-                  <li><Link href={dashboardPath(user.role)}><FiGrid /> Dashboard</Link></li>
-                  <li><Link href="/dashboard/profile"><FiUser /> Update Profile</Link></li>
-                  <li>
-                    <button onClick={handleSignOut} className="text-error">
-                      <FiLogOut /> Sign Out
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </>
+                </li>
+                <li><Link href={dashboardPath(user.role)}><FiGrid /> Dashboard</Link></li>
+                <li><Link href="/dashboard/profile"><FiUser /> Update Profile</Link></li>
+                <li>
+                  <button onClick={handleSignOut} className="text-error">
+                    <FiLogOut /> Sign Out
+                  </button>
+                </li>
+              </ul>
+            </div>
           ) : (
             <div className="hidden items-center gap-2 sm:flex">
               <Link href="/sign-in" className="btn btn-ghost btn-sm rounded-full">Sign In</Link>
