@@ -93,12 +93,6 @@ export default function DashboardShell({ children }) {
             </Link>
           ))}
         </nav>
-
-        <div className="border-t border-base-300 p-3">
-          <button onClick={signOut} className={`btn btn-ghost btn-sm w-full justify-start text-error ${collapsed ? "lg:justify-center" : ""}`}>
-            <FiLogOut size={18} /> <span className={hideLabel}>Sign Out</span>
-          </button>
-        </div>
       </aside>
 
       {/* Main */}
